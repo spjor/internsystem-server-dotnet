@@ -1,0 +1,37 @@
+@KronbarAPI_HostAddress = http://localhost:5000
+@KronbarAPI_ServerAddress = https://kronbar-server.azurewebsites.net
+
+### test login
+# @no-cookie-jar
+POST {{KronbarAPI_ServerAddress}}/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username" : "12312123",
+  "password" : "123"
+}
+### test if it's up
+# @no-cookie-jar
+GET {{KronbarAPI_HostAddress}}/
+Content-Type: application/json
+Accept: application/json
+
+### test get all events
+# @no-cookie-jar
+GET {{KronbarAPI_ServerAddress}}/event
+Content-Type: application/json
+Accept: application/json
+
+### create event
+POST {{KronbarAPI_HostAddress}}/event
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Some random event",
+    "description": "Event Description",
+    "type": "for fun",
+    "fromDate": "2023-01-01T09:00:00",
+    "toDate": "2023-01-01T17:00:00"
+}
